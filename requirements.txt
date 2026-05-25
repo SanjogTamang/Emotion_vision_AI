@@ -1,0 +1,8 @@
+Flask==2.3.3
+opencv-python==4.13.0.92
+numpy==2.1.2
+qrcode==7.4
+Pillow==10.4.0
+tensorflow==2.21.0
+pyopenssl==24.0.0
+pyngrok==7.2.0

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Emotion Lens</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+  </head>
+  <body data-server-url="{{ server_url }}">
+    <div class="app-shell">
+      <header class="hero-panel">
+        <div>
+          <p class="eyebrow">Live AI emotion detection</p>
+          <h1>Emotion Lens</h1>
+          <p class="subtitle">
+            Open your camera, detect faces in real time, and display stable emotion labels with confidence scoring.
+          </p>
+        </div>
+        <div class="badge-row">
+          <span>Browser-based</span>
+          <span>Mobile-ready</span>
+          <span>QR access</span>
+        </div>
+      </header>
+
+      <main class="grid-panel">
+        <section class="camera-panel">
+          <div class="camera-card">
+            <div class="camera-toolbar">
+              <span id="modeLabel">Live webcam feed</span>
+              <div class="button-group">
+                <button id="emotionModeBtn" type="button" class="mode-btn active">Emotion Detection</button>
+                <button id="qrScanModeBtn" type="button" class="mode-btn">Scan QR Code</button>
+                <button id="startButton" type="button">Start camera</button>
+              </div>
+            </div>
+            <div class="camera-frame">
+              <video id="camera" autoplay playsinline muted></video>
+              <div class="camera-overlay" id="overlay">
+                <div class="emotion-pill" id="emotionLabel">Ready</div>
+                <div class="confidence-pill" id="confidenceLabel">Waiting for camera</div>
+              </div>
+              <div id="qrResult" class="qr-result" style="display: none;">
+                <div class="qr-result-content">
+                  <h3>QR Code Scanned!</h3>
+                  <p id="qrResultText"></p>
+                  <button id="copyQrBtn" type="button">Copy Link</button>
+                </div>
+              </div>
+            </div>
+            <div class="status-grid">
+              <div>
+                <strong>Face count</strong>
+                <p id="faceCount">0</p>
+              </div>
+              <div>
+                <strong>Confidence</strong>
+                <p id="confidencePercent">—</p>
+              </div>
+              <div>
+                <strong>Response</strong>
+                <p id="responseTime">—</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="info-panel">
+          <div class="info-card">
+            <h2>Scan to open on your phone</h2>
+            <p>
+              Use the QR code and local network address below to open Emotion Lens from any device on the same Wi-Fi network.
+            </p>
+            <div class="qr-card">
+              <img id="qrCode" src="/qr-code" alt="QR code for mobile access" />
+            </div>
+            <div class="link-block">
+              <label>Local access URL</label>
+              <a id="serverLink" href="#" target="_blank" rel="noreferrer"></a>
+            </div>
+          </div>
+          <div class="info-card compact">
+            <h2>How to use</h2>
+            <ol>
+              <li>Start the Flask app: <code>python app.py</code></li>
+              <li>Open the page from your laptop</li>
+              <li>Allow camera access and hold your face in view</li>
+              <li>Scan the QR code or open the local URL on your phone</li>
+              <li>Use "Scan QR Code" mode to scan QR codes with your camera</li>
+            </ol>
+          </div>
+          <div class="info-card compact">
+            <h2>Model settings</h2>
+            <p>The app uses temporal smoothing to keep the detected emotion stable and reduce flicker.</p>
+            <p>It works best in good lighting and when your face is centered in the frame.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <canvas id="capture" width="320" height="240" hidden></canvas>
+    <script src="/static/js/main.js"></script>
+  </body>
+</html>
